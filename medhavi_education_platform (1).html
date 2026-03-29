@@ -1,0 +1,963 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --saffron:#E8620A;--saffron-lt:#FFF1EA;--saffron-dk:#9C3E04;
+  --deep:#1A1070;--deep-lt:#EDEAFB;--deep-md:#3D2FCC;
+  --jade:#0B6E4F;--jade-lt:#E1F5EE;
+  --gold:#B45309;--gold-lt:#FFFBEB;--gold-bg:#FEF3C7;
+  --rose:#9D174D;--rose-lt:#FCE7F3;
+  --bg:var(--color-background-primary);
+  --bg2:var(--color-background-secondary);
+  --bg3:var(--color-background-tertiary);
+  --txt:var(--color-text-primary);
+  --txt2:var(--color-text-secondary);
+  --bdr:var(--color-border-tertiary);
+  --bdr2:var(--color-border-secondary);
+  --ff:'Outfit',sans-serif;
+  --ffs:'Lora',serif;
+  --r:14px;
+}
+body{font-family:var(--ff);background:var(--bg3);color:var(--txt);min-height:100vh;font-size:14px}
+
+/* NAV */
+nav{background:var(--bg);border-bottom:0.5px solid var(--bdr);padding:0 1.25rem;display:flex;align-items:center;gap:.75rem;height:54px;position:sticky;top:0;z-index:200}
+.logo{font-family:var(--ff);font-weight:900;font-size:20px;letter-spacing:-1px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.logo-m{color:var(--saffron)}.logo-rest{color:var(--deep)}
+.logo-dot{width:6px;height:6px;border-radius:50%;background:var(--saffron);margin-top:2px}
+.nav-scroll{display:flex;gap:2px;flex:1;margin-left:1rem;overflow-x:auto;scrollbar-width:none}
+.nav-scroll::-webkit-scrollbar{display:none}
+.ntab{padding:5px 13px;border-radius:20px;font-size:12.5px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--txt2);white-space:nowrap;transition:all .18s;display:flex;align-items:center;gap:5px}
+.ntab.active{background:var(--saffron-lt);color:var(--saffron)}
+.ntab:hover:not(.active){background:var(--bg2)}
+.ntab-icon{font-size:13px}
+.nav-r{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
+.streak-pill{font-size:11px;font-weight:600;color:var(--gold);background:var(--gold-bg);padding:4px 9px;border-radius:20px;display:flex;align-items:center;gap:3px}
+.nav-btn{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all .18s}
+.nb-outline{background:transparent;color:var(--deep);border:1px solid var(--bdr2)}
+.nb-fill{background:var(--saffron);color:#fff}
+.nb-fill:hover{background:var(--saffron-dk)}
+.ava{width:30px;height:30px;border-radius:50%;background:var(--deep);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;cursor:pointer}
+
+/* PAGES */
+.page{display:none;padding:1.25rem;max-width:1140px;margin:0 auto}
+.page.active{display:block}
+
+/* SHARED */
+.sec-title{font-weight:700;font-size:15px;color:var(--txt);margin-bottom:.875rem;display:flex;align-items:center;gap:6px}
+.card{background:var(--bg);border:0.5px solid var(--bdr);border-radius:var(--r);padding:1.125rem}
+.pill{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px}
+.ps{background:var(--saffron-lt);color:var(--saffron)}
+.pd{background:var(--deep-lt);color:var(--deep)}
+.pj{background:var(--jade-lt);color:var(--jade)}
+.pg{background:var(--gold-bg);color:var(--gold)}
+.pr{background:var(--rose-lt);color:var(--rose)}
+.btn{padding:9px 18px;border-radius:24px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .18s;font-family:var(--ff)}
+.btn-s{background:var(--saffron);color:#fff}.btn-s:hover{background:var(--saffron-dk)}
+.btn-d{background:var(--deep);color:#fff}.btn-d:hover{background:#120B55}
+.btn-sm{padding:6px 13px;font-size:12px}
+.btn-ghost{background:transparent;border:0.5px solid var(--bdr2);color:var(--txt2)}.btn-ghost:hover{border-color:var(--saffron);color:var(--saffron)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.auto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+
+/* HOME */
+.hero{background:linear-gradient(130deg,var(--deep) 0%,var(--deep-md) 60%,#7C5CFC 100%);border-radius:var(--r);padding:2.25rem 2.5rem;color:#fff;margin-bottom:1.25rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-60px;bottom:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.04);pointer-events:none}
+.hero::after{content:'';position:absolute;right:80px;top:-40px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.04);pointer-events:none}
+.hero-eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.625rem}
+.hero h1{font-size:clamp(20px,3.5vw,32px);font-weight:900;line-height:1.18;margin-bottom:.75rem;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;color:#FFD580}
+.hero p{font-size:13px;color:rgba(255,255,255,.72);line-height:1.75;max-width:460px;margin-bottom:1.5rem}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn-hero-p{background:#fff;color:var(--deep);padding:9px 20px;border-radius:24px;font-size:13px;font-weight:700;cursor:pointer;border:none}
+.btn-hero-s{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.28);padding:9px 20px;border-radius:24px;font-size:13px;font-weight:600;cursor:pointer}
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.25rem}
+.stat{background:var(--bg);border:0.5px solid var(--bdr);border-radius:var(--r);padding:.875rem 1rem;text-align:center}
+.stat-n{font-weight:900;font-size:20px;letter-spacing:-0.5px;color:var(--txt)}
+.stat-l{font-size:11px;color:var(--txt2);margin-top:1px}
+.ccard{background:var(--bg);border:0.5px solid var(--bdr);border-radius:var(--r);padding:1rem;cursor:pointer;transition:all .2s}
+.ccard:hover{border-color:var(--bdr2);transform:translateY(-2px)}
+.ccard-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:.75rem}
+.ccard h3{font-weight:700;font-size:13.5px;margin-bottom:3px}
+.ccard p{font-size:12px;color:var(--txt2);line-height:1.5;margin-bottom:.75rem}
+.cont-bar{height:3px;border-radius:2px;background:var(--bg2);overflow:hidden;margin-bottom:.5rem}
+.cont-fill{height:100%;border-radius:2px;background:var(--saffron)}
+.cont-label{font-size:10px;color:var(--txt2)}
+
+/* TUTOR */
+.tutor-wrap{display:grid;grid-template-columns:240px 1fr;gap:1rem;height:calc(100vh - 110px)}
+.sidebar{background:var(--bg);border:0.5px solid var(--bdr);border-radius:var(--r);padding:.875rem;overflow-y:auto;display:flex;flex-direction:column;gap:1rem}
+.sidebar-sec h4{font-size:11px;font-weight:700;color:var(--txt2);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:.5rem}
+.sitem{padding:7px 10px;border-radius:8px;cursor:pointer;font-size:13px;display:flex;align-items:center;gap:7px;margin-bottom:2px;transition:background .12s;color:var(--txt2)}
+.sitem:hover,.sitem.active{background:var(--bg2);color:var(--txt)}
+.sitem.active{font-weight:600;color:var(--saffron);background:var(--saffron-lt)}
+.chat-box{background:var(--bg);border:0.5px solid var(--bdr);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden}
+.chat-top{padding:.875rem 1.125rem;border-bottom:0.5px solid var(--bdr);display:flex;align-items:center;gap:10px}
+.ai-orb{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--deep),#7C5CFC);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.chat-top-info h3{font-weight:700;font-size:13.5px;margin-bottom:1px}
+.chat-top-info p{font-size:11px;color:var(--txt2)}
+.dot-live{width:7px;height:7px;border-radius:50%;background:#22C55E;margin-left:auto}
+.msgs{flex:1;overflow-y:auto;padding:.875rem;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.m{display:flex;flex-direction:column;gap:3px}
+.m.u{align-self:flex-end;align-items:flex-end;max-width:78%}
+.m.a{align-self:flex-start;align-items:flex-start;max-width:82%}
+.mb{padding:9px 13px;border-radius:13px;font-size:13px;line-height:1.65}
+.m.u .mb{background:var(--deep);color:#fff;border-bottom-right-radius:3px}
+.m.a .mb{background:var(--bg2);color:var(--txt);border-bottom-left-radius:3px;border:0.5px solid var(--bdr)}
+.mt{font-size:10px;color:var(--txt2)}
+.chips-row{padding:.625rem .875rem;display:flex;gap:5px;flex-wrap:wrap;border-top:0.5px solid var(--bdr)}
+.chip{padding:5px 11px;border-radius:20px;font-size:11.5px;font-weight:500;cursor:pointer;border:0.5px solid var(--bdr);background:var(--bg);color:var(--txt2);transition:all .12s}
+.chip:hover{border-color:var(--saffron);color:var(--saffron);background:var(--saffron-lt)}
+.input-row{padding:.625rem .875rem;border-top:0.5px solid var(--bdr);display:flex;gap:7px;align-items:flex-end}
+.input-row textarea{flex:1;resize:none;border:0.5px solid var(--bdr);border-radius:9px;padding:8px 11px;font-size:13px;font-family:var(--ff);background:var(--bg2);color:var(--txt);outline:none;min-height:38px;max-height:110px}
+.input-row textarea:focus{border-color:var(--bdr2)}
+.sbtn{width:34px;height:34px;border-radius:8px;background:var(--saffron);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;transition:background .15s}
+.sbtn:hover{background:var(--saffron-dk)}.sbtn:disabled{background:var(--bg2);color:var(--txt2);cursor:not-allowed}
+.typing-dots{display:flex;align-items:center;gap:3px;padding:9px 13px;background:var(--bg2);border-radius:13px;border-bottom-left-radius:3px;border:0.5px solid var(--bdr)}
+.typing-dots span{width:5px;height:5px;border-radius:50%;background:var(--txt2);animation:tdot .8s ease infinite}
+.typing-dots span:nth-child(2){animation-delay:.15s}.typing-dots span:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}}
+
+/* VIDEO */
+.video-top{display:flex;gap:12px;margin-bottom:1rem;flex-wrap:wrap}
+.vfilter{padding:6px 14px;border-radius:20px;border:0.5px solid var(--bdr);background:var(--bg);font-size:12px;cursor:pointer;color:var(--txt2);font-family:var(--ff);transition:all .15s}
+.vfilter.active,.vfilter:hover{background:var(--deep-lt);color:var(--deep);border-color:var(--deep-lt)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.vcard{background:var(--bg);border:0.5px solid var(--bdr);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all .2s}
+.vcard:hover{transform:translateY(-2px);border-color:var(--bdr2)}
+.vthumb{height:130px;display:flex;align-items:center;justify-content:center;font-size:36px;position:relative}
+.vplay{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform .2s}
+.vcard:hover .vplay{transform:scale(1.1)}
+.vdur{position:absolute;bottom:6px;right:8px;font-size:10px;font-weight:700;color:#fff;background:rgba(0,0,0,.6);padding:2px 7px;border-radius:4px}
+.vinfo{padding:.875rem}
+.vinfo h3{font-weight:700;font-size:13px;margin-bottom:4px;line-height:1.4}
+.vinfo-meta{display:flex;justify-content:space-between;align-items:center;margin-top:.5rem}
+.vinstr{font-size:11px;color:var(--txt2)}
+.vviews{font-size:11px;color:var(--txt2)}
+.vmodal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;display:flex;align-items:center;justify-content:center;padding:1rem}
+.vmodal{background:var(--bg);border-radius:var(--r);width:100%;max-width:720px;overflow:hidden}
+.vmodal-player{height:340px;background:#000;display:flex;align-items:center;justify-content:center;font-size:60px;position:relative}
+.vmodal-info{padding:1.25rem}
+.vmodal-info h2{font-weight:800;font-size:16px;margin-bottom:.5rem}
+.vmodal-meta{display:flex;gap:.75rem;align-items:center;margin-bottom:1rem;flex-wrap:wrap}
+.vmodal-close{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);border:none;color:#fff;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+
+/* QUIZ */
+.quiz-setup{margin-bottom:1rem}
+.qform{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1rem}
+.fg{display:flex;flex-direction:column;gap:5px}
+.flbl{font-size:11.5px;font-weight:600;color:var(--txt2)}
+.fsel{padding:8px 11px;border-radius:8px;border:0.5px solid var(--bdr);background:var(--bg2);color:var(--txt);font-size:13px;font-family:var(--ff);outline:none;cursor:pointer}
+.qcard{background:var(--bg);border:0.5px solid var(--bdr);border-radius:var(--r);padding:1.25rem}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem}
+.qprog{flex:1;height:4px;background:var(--bg2);border-radius:2px;overflow:hidden}
+.qpfill{height:100%;background:var(--saffron);border-radius:2px;transition:width .4s}
+.qnum{font-size:12px;color:var(--txt2);font-weight:600;white-space:nowrap}
+.qtxt{font-family:var(--ffs);font-size:15px;line-height:1.65;margin-bottom:1.125rem;font-weight:600}
+.qopts{display:flex;flex-direction:column;gap:7px}
+.qopt{padding:11px 15px;border-radius:10px;border:0.5px solid var(--bdr);cursor:pointer;font-size:13px;transition:all .14s;display:flex;align-items:center;gap:9px}
+.qopt:hover:not(.sel):not(.cor):not(.wrg){border-color:var(--saffron);background:var(--saffron-lt)}
+.qopt.sel{border-color:var(--deep);background:var(--deep-lt)}
+.qopt.cor{border-color:var(--jade);background:var(--jade-lt);color:var(--jade)}
+.qopt.wrg{border-color:#E24B4A;background:#FCEBEB;color:#A32D2D}
+.oltr{width:21px;height:21px;border-radius:5px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.qexp{margin-top:.875rem;padding:.75rem .875rem;background:var(--deep-lt);border-radius:8px;font-size:12.5px;color:var(--deep);line-height:1.7;display:none}
+.qfoot{margin-top:1rem;display:flex;justify-content:space-between;align-items:center}
+
+/* FORMULA */
+.formula-search{display:flex;gap:8px;margin-bottom:1rem}
+.fsearch-inp{flex:1;padding:9px 14px;border-radius:9px;border:0.5px solid var(--bdr);background:var(--bg);color:var(--txt);font-size:13px;font-family:var(--ff);outline:none}
+.fsearch-inp:focus{border-color:var(--bdr2)}
+.ftabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.ftab{padding:5px 13px;border-radius:20px;border:0.5px solid var(--bdr);font-size:12px;cursor:pointer;background:var(--bg);color:var(--txt2);font-family:var(--ff);transition:all .15s}
+.ftab.active,.ftab:hover{background:var(--deep-lt);color:var(--deep);border-color:var(--deep-lt)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.fcard{background:var(--bg);border:0.5px solid var(--bdr);border-radius:var(--r);padding:1rem;cursor:pointer;transition:all .15s}
+.fcard:hover{border-color:var(--bdr2)}
+.fcard h3{font-size:12.5px;font-weight:700;margin-bottom:.625rem;display:flex;justify-content:space-between;align-items:center}
+.fformula{font-family:'Courier New',monospace;font-size:15px;font-weight:700;color:var(--deep);background:var(--deep-lt);padding:.625rem .875rem;border-radius:7px;margin-bottom:.5rem;text-align:center;letter-spacing:.5px}
+.fcard p{font-size:11.5px;color:var(--txt2);line-height:1.55}
+.fmodal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:flex;align-items:center;justify-content:center;padding:1rem}
+.fmodal{background:var(--bg);border-radius:var(--r);width:100%;max-width:520px;padding:1.5rem}
+.fmodal h2{font-weight:800;font-size:16px;margin-bottom:.5rem}
+.fmodal-formula{font-family:'Courier New',monospace;font-size:22px;font-weight:800;color:var(--deep);background:var(--deep-lt);padding:1rem;border-radius:9px;text-align:center;margin:1rem 0;letter-spacing:1px}
+.fmodal p{font-size:13px;color:var(--txt2);line-height:1.7;margin-bottom:.75rem}
+.fmodal-vars{display:flex;flex-direction:column;gap:6px}
+.fvar{display:flex;align-items:flex-start;gap:8px;font-size:12.5px}
+.fvar-sym{font-family:'Courier New',monospace;font-weight:700;color:var(--saffron);min-width:28px}
+
+/* FORUM */
+.forum-layout{display:grid;grid-template-columns:1fr 280px;gap:1rem}
+.forum-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.post-card{background:var(--bg);border:0.5px solid var(--bdr);border-radius:var(--r);padding:1rem 1.125rem;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
+.post-card:hover{border-color:var(--bdr2)}
+.post-top{display:flex;align-items:center;gap:8px;margin-bottom:.625rem;flex-wrap:wrap}
+.post-ava{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.post-name{font-weight:600;font-size:12.5px}
+.post-time{font-size:11px;color:var(--txt2);margin-left:auto}
+.post-title{font-weight:700;font-size:14px;margin-bottom:.375rem;line-height:1.4}
+.post-body{font-size:12.5px;color:var(--txt2);line-height:1.6;margin-bottom:.75rem}
+.post-foot{display:flex;align-items:center;gap:.875rem}
+.post-act{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--txt2);cursor:pointer;padding:3px 6px;border-radius:6px;transition:background .12s}
+.post-act:hover{background:var(--bg2);color:var(--txt)}
+.compose-box{background:var(--bg);border:0.5px solid var(--bdr);border-radius:var(--r);padding:1rem;margin-bottom:1rem}
+.compose-box h3{font-weight:700;font-size:13px;margin-bottom:.75rem}
+.compose-inp{width:100%;padding:8px 11px;border-radius:8px;border:0.5px solid var(--bdr);background:var(--bg2);color:var(--txt);font-size:13px;font-family:var(--ff);outline:none;margin-bottom:6px}
+.compose-area{width:100%;min-height:70px;resize:none;padding:8px 11px;border-radius:8px;border:0.5px solid var(--bdr);background:var(--bg2);color:var(--txt);font-size:13px;font-family:var(--ff);outline:none;margin-bottom:8px;line-height:1.6}
+.forum-sidebar-card{background:var(--bg);border:0.5px solid var(--bdr);border-radius:var(--r);padding:1rem;margin-bottom:10px}
+.forum-sidebar-card h3{font-weight:700;font-size:13px;margin-bottom:.75rem}
+.trend-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:.625rem;font-size:12.5px;cursor:pointer;color:var(--txt2);transition:color .12s}
+.trend-item:hover{color:var(--deep)}
+.trend-num{font-weight:800;font-size:16px;color:var(--bdr2);min-width:22px}
+
+/* PAYMENT */
+.pay-hero{text-align:center;padding:2rem 1rem 1.5rem;margin-bottom:1.5rem}
+.pay-hero h1{font-weight:900;font-size:clamp(20px,3vw,28px);letter-spacing:-.5px;margin-bottom:.5rem}
+.pay-hero p{font-size:13.5px;color:var(--txt2);max-width:440px;margin:0 auto 1rem}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem}
+.plan{background:var(--bg);border:0.5px solid var(--bdr);border-radius:var(--r);padding:1.5rem;position:relative;transition:all .2s}
+.plan.featured{border:2px solid var(--saffron);background:var(--bg)}
+.plan-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--saffron);color:#fff;font-size:10px;font-weight:800;padding:3px 12px;border-radius:20px;white-space:nowrap;letter-spacing:.5px;text-transform:uppercase}
+.plan-name{font-weight:800;font-size:15px;margin-bottom:.375rem}
+.plan-price{display:flex;align-items:baseline;gap:4px;margin:.75rem 0}
+.plan-amt{font-size:28px;font-weight:900;letter-spacing:-1px}
+.plan-period{font-size:12px;color:var(--txt2)}
+.plan-orig{font-size:12px;color:var(--txt2);text-decoration:line-through;margin-bottom:.75rem}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:1.25rem}
+.plan-features li{font-size:12.5px;display:flex;align-items:flex-start;gap:6px;line-height:1.4}
+.plan-features li::before{content:'✓';color:var(--jade);font-weight:700;flex-shrink:0;margin-top:1px}
+.plan-features li.na{color:var(--txt2)}.plan-features li.na::before{content:'×';color:var(--bdr2)}
+.pay-footer{background:var(--bg);border:0.5px solid var(--bdr);border-radius:var(--r);padding:1.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.pay-trust{font-size:12px;color:var(--txt2);display:flex;flex-direction:column;align-items:center;gap:4px}
+.pay-trust-icon{font-size:24px}
+.pay-trust strong{font-size:13px;color:var(--txt)}
+
+/* NOTES */
+.notes-wrap{display:grid;grid-template-columns:200px 1fr;gap:1rem;min-height:500px}
+.notes-side{background:var(--bg);border:0.5px solid var(--bdr);border-radius:var(--r);padding:.875rem;overflow-y:auto}
+.nitem{padding:7px 9px;border-radius:8px;cursor:pointer;margin-bottom:2px;transition:background .12s}
+.nitem:hover,.nitem.active{background:var(--bg2)}
+.nitem.active{background:var(--saffron-lt)}
+.nitem h4{font-size:12.5px;font-weight:600;margin-bottom:1px}
+.nitem p{font-size:11px;color:var(--txt2)}
+.notes-main{background:var(--bg);border:0.5px solid var(--bdr);border-radius:var(--r);padding:1.25rem;display:flex;flex-direction:column;gap:.875rem}
+.ntoolbar{display:flex;gap:5px;flex-wrap:wrap}
+.ntbtn{padding:5px 10px;border-radius:6px;border:0.5px solid var(--bdr);background:var(--bg2);font-size:12px;cursor:pointer;color:var(--txt2);font-family:var(--ff);transition:all .13s}
+.ntbtn:hover{border-color:var(--bdr2);color:var(--txt)}
+.ntbtn.ai{background:var(--deep-lt);color:var(--deep);border-color:var(--deep-lt)}
+.neditor{flex:1;border:0.5px solid var(--bdr);border-radius:8px;padding:.875rem;font-size:13.5px;font-family:var(--ff);color:var(--txt);background:var(--bg2);min-height:280px;outline:none;line-height:1.85;resize:none}
+.aibox{border:0.5px solid var(--deep-lt);border-radius:9px;padding:.875rem;background:var(--deep-lt);display:none}
+.aibox h4{font-size:12px;font-weight:700;color:var(--deep);margin-bottom:.375rem}
+.aibox p{font-size:12.5px;color:var(--deep);line-height:1.7}
+
+/* PROGRESS */
+.prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.prog-card{background:var(--bg);border:0.5px solid var(--bdr);border-radius:var(--r);padding:1.125rem}
+.prog-card h3{font-weight:700;font-size:14px;margin-bottom:1rem}
+.sbar{margin-bottom:.875rem}
+.sbar-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;font-weight:500}
+.track{height:6px;background:var(--bg2);border-radius:3px;overflow:hidden}
+.fill{height:100%;border-radius:3px;transition:width .7s}
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.ach{text-align:center;padding:.625rem .5rem;border-radius:8px;background:var(--bg2);font-size:10.5px;color:var(--txt2)}
+.ach-i{font-size:20px;margin-bottom:3px}
+.ach.on{background:var(--gold-bg);color:var(--gold)}
+
+@media(max-width:680px){
+  .tutor-wrap,.notes-wrap,.forum-layout{grid-template-columns:1fr}
+  .sidebar,.notes-side,.forum-sidebar-card:not(:first-child){display:none}
+  .plans-grid,.stats-strip,.grid2,.grid3,.grid4,.qform{grid-template-columns:1fr}
+  .pay-footer{grid-template-columns:repeat(2,1fr)}
+  .prog-grid{grid-template-columns:1fr}
+}
+</style>
+
+<nav>
+  <div class="logo" onclick="showPage('home')">
+    <span class="logo-m">M</span><span class="logo-rest">edhavi</span>
+    <div class="logo-dot"></div>
+  </div>
+  <div class="nav-scroll">
+    <button class="ntab active" onclick="showPage('home')"><span class="ntab-icon">🏠</span>Home</button>
+    <button class="ntab" onclick="showPage('tutor')"><span class="ntab-icon">🤖</span>AI Tutor</button>
+    <button class="ntab" onclick="showPage('videos')"><span class="ntab-icon">🎬</span>Lectures</button>
+    <button class="ntab" onclick="showPage('quiz')"><span class="ntab-icon">📝</span>Quiz</button>
+    <button class="ntab" onclick="showPage('formula')"><span class="ntab-icon">∑</span>Formulas</button>
+    <button class="ntab" onclick="showPage('forum')"><span class="ntab-icon">💬</span>Forum</button>
+    <button class="ntab" onclick="showPage('notes')"><span class="ntab-icon">📓</span>Notes</button>
+    <button class="ntab" onclick="showPage('progress')"><span class="ntab-icon">📊</span>Progress</button>
+  </div>
+  <div class="nav-r">
+    <div class="streak-pill">🔥 12</div>
+    <button class="nav-btn nb-outline" onclick="showPage('payment')">Upgrade</button>
+    <div class="ava">AB</div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-eyebrow">AI-Powered Online Education · JEE · NEET · Boards</div>
+    <h1>Learn smarter with<br><em>Medhavi AI</em> by your side</h1>
+    <p>Your complete study companion — AI doubt-solving, adaptive quizzes, video lectures, formula library, and peer discussions — all in one place.</p>
+    <div class="hero-actions">
+      <button class="btn-hero-p" onclick="showPage('tutor')">Ask AI Tutor ↗</button>
+      <button class="btn-hero-s" onclick="showPage('payment')">View Plans</button>
+    </div>
+  </div>
+  <div class="stats-strip">
+    <div class="stat"><div class="stat-n">3.1M+</div><div class="stat-l">Students</div></div>
+    <div class="stat"><div class="stat-n">800+</div><div class="stat-l">Video Lectures</div></div>
+    <div class="stat"><div class="stat-n">15K+</div><div class="stat-l">Formulas</div></div>
+    <div class="stat"><div class="stat-n">24/7</div><div class="stat-l">AI Available</div></div>
+  </div>
+  <div class="sec-title">📚 Your Courses</div>
+  <div class="auto-grid" style="margin-bottom:1.25rem">
+    <div class="ccard" onclick="setSubGo('Physics')">
+      <div class="ccard-icon" style="background:#EDEAFB">⚡</div>
+      <h3>Physics</h3><p>Mechanics, Waves, Optics, Modern Physics, Electrostatics</p>
+      <div class="cont-bar"><div class="cont-fill" style="width:72%"></div></div>
+      <div class="cont-label">72% complete · JEE/NEET</div>
+    </div>
+    <div class="ccard" onclick="setSubGo('Chemistry')">
+      <div class="ccard-icon" style="background:#E1F5EE">🧪</div>
+      <h3>Chemistry</h3><p>Organic, Inorganic, Physical Chemistry fundamentals</p>
+      <div class="cont-bar"><div class="cont-fill" style="width:58%"></div></div>
+      <div class="cont-label">58% complete · JEE/NEET</div>
+    </div>
+    <div class="ccard" onclick="setSubGo('Mathematics')">
+      <div class="ccard-icon" style="background:#FFF1EA">📐</div>
+      <h3>Mathematics</h3><p>Calculus, Algebra, Coordinate Geometry, Vectors</p>
+      <div class="cont-bar"><div class="cont-fill" style="width:85%"></div></div>
+      <div class="cont-label">85% complete · JEE</div>
+    </div>
+    <div class="ccard" onclick="setSubGo('Biology')">
+      <div class="ccard-icon" style="background:#EAF3DE">🌿</div>
+      <h3>Biology</h3><p>Cell Biology, Genetics, Physiology, Ecology</p>
+      <div class="cont-bar"><div class="cont-fill" style="width:44%"></div></div>
+      <div class="cont-label">44% complete · NEET</div>
+    </div>
+  </div>
+  <div class="sec-title">⚡ Quick Access</div>
+  <div class="auto-grid">
+    <div class="ccard" onclick="showPage('tutor')"><div style="font-size:26px;margin-bottom:.5rem">🤖</div><h3>Doubt Solver</h3><p>AI answers any doubt instantly</p></div>
+    <div class="ccard" onclick="showPage('videos')"><div style="font-size:26px;margin-bottom:.5rem">🎬</div><h3>Video Lectures</h3><p>800+ expert-recorded lessons</p></div>
+    <div class="ccard" onclick="showPage('quiz')"><div style="font-size:26px;margin-bottom:.5rem">📝</div><h3>AI Quiz</h3><p>Adaptive MCQs with AI explanations</p></div>
+    <div class="ccard" onclick="showPage('formula')"><div style="font-size:26px;margin-bottom:.5rem">∑</div><h3>Formula Sheet</h3><p>All formulas, searchable & explained</p></div>
+    <div class="ccard" onclick="showPage('forum')"><div style="font-size:26px;margin-bottom:.5rem">💬</div><h3>Peer Forum</h3><p>Discuss with fellow students</p></div>
+    <div class="ccard" onclick="showPage('payment')"><div style="font-size:26px;margin-bottom:.5rem">⭐</div><h3>Go Pro</h3><p>Unlock all features from ₹99/mo</p></div>
+  </div>
+</div>
+
+<!-- AI TUTOR -->
+<div class="page" id="page-tutor">
+  <div class="tutor-wrap">
+    <div class="sidebar">
+      <div class="sidebar-sec">
+        <h4>Subjects</h4>
+        <div id="sub-list"></div>
+      </div>
+      <div class="sidebar-sec">
+        <h4>Topics</h4>
+        <div id="top-list"></div>
+      </div>
+    </div>
+    <div class="chat-box">
+      <div class="chat-top">
+        <div class="ai-orb">🤖</div>
+        <div class="chat-top-info">
+          <h3>Medhavi AI Tutor</h3>
+          <p id="ctx-label">Physics · All Topics</p>
+        </div>
+        <div class="dot-live"></div>
+      </div>
+      <div class="msgs" id="msgs"></div>
+      <div class="chips-row" id="chips-row"></div>
+      <div class="input-row">
+        <textarea id="cinput" placeholder="Type your doubt..." rows="1" onkeydown="handleKey(event)"></textarea>
+        <button class="sbtn" id="sbtn" onclick="sendMsg()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEOS -->
+<div class="page" id="page-videos">
+  <div class="video-top">
+    <button class="vfilter active" onclick="filterV(this,'All')">All</button>
+    <button class="vfilter" onclick="filterV(this,'Physics')">⚡ Physics</button>
+    <button class="vfilter" onclick="filterV(this,'Chemistry')">🧪 Chemistry</button>
+    <button class="vfilter" onclick="filterV(this,'Mathematics')">📐 Maths</button>
+    <button class="vfilter" onclick="filterV(this,'Biology')">🌿 Biology</button>
+  </div>
+  <div class="vgrid" id="vgrid"></div>
+  <div id="vmodal-wrap"></div>
+</div>
+
+<!-- QUIZ -->
+<div class="page" id="page-quiz">
+  <div class="card quiz-setup">
+    <h2 style="font-weight:800;font-size:17px;margin-bottom:4px">AI-Generated Quiz</h2>
+    <p style="font-size:12.5px;color:var(--txt2);margin-bottom:1rem">Claude generates fresh questions every time based on subject and difficulty.</p>
+    <div class="qform">
+      <div class="fg"><label class="flbl">Subject</label><select class="fsel" id="qsub"><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>Biology</option></select></div>
+      <div class="fg"><label class="flbl">Difficulty</label><select class="fsel" id="qdiff"><option>Easy</option><option selected>Medium</option><option>Hard</option><option>JEE Advanced</option></select></div>
+      <div class="fg"><label class="flbl">Questions</label><select class="fsel" id="qcount"><option>3</option><option selected>5</option><option>10</option></select></div>
+    </div>
+    <button class="btn btn-s" id="genbtn" onclick="genQuiz()">✨ Generate with AI</button>
+  </div>
+  <div class="qcard" id="qarea" style="display:none">
+    <div class="qhead">
+      <span class="qnum" id="qnum">Q 1/5</span>
+      <div class="qprog"><div class="qpfill" id="qpfill" style="width:20%"></div></div>
+      <span class="pill ps" id="qdiffbadge">Medium</span>
+    </div>
+    <div class="qtxt" id="qtxt"></div>
+    <div class="qopts" id="qopts"></div>
+    <div class="qexp" id="qexp"></div>
+    <div class="qfoot">
+      <span id="qscore" style="font-size:12px;color:var(--txt2)"></span>
+      <button class="btn btn-s btn-sm" id="nxtbtn" style="display:none" onclick="nextQ()">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FORMULA SHEET -->
+<div class="page" id="page-formula">
+  <div class="formula-search">
+    <input class="fsearch-inp" id="fsearch" placeholder="Search formulas (e.g. kinetic energy, Faraday...)" oninput="renderFormulas()">
+    <button class="btn btn-ghost btn-sm">🔍</button>
+  </div>
+  <div class="ftabs" id="ftabs"></div>
+  <div class="fgrid" id="fgrid"></div>
+  <div id="fmodal-wrap"></div>
+</div>
+
+<!-- FORUM -->
+<div class="page" id="page-forum">
+  <div class="forum-header">
+    <div class="sec-title" style="margin-bottom:0">💬 Student Forum</div>
+    <button class="btn btn-s btn-sm" onclick="toggleCompose()">+ Ask Question</button>
+  </div>
+  <div class="compose-box" id="compose-box" style="display:none">
+    <h3>Post a Question</h3>
+    <input class="compose-inp" id="post-title-inp" placeholder="Question title...">
+    <select class="fsel" id="post-subj" style="width:100%;margin-bottom:6px"><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>Biology</option></select>
+    <textarea class="compose-area" id="post-body-inp" placeholder="Describe your doubt in detail..."></textarea>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn btn-s btn-sm" onclick="postQuestion()">Post Question</button>
+      <button class="btn btn-ghost btn-sm" onclick="aiAnswerQuestion()">✨ Get AI Answer</button>
+      <span id="post-status" style="font-size:12px;color:var(--txt2)"></span>
+    </div>
+  </div>
+  <div class="forum-layout">
+    <div id="posts-list"></div>
+    <div>
+      <div class="forum-sidebar-card">
+        <h3>🔥 Trending Topics</h3>
+        <div id="trending-list"></div>
+      </div>
+      <div class="forum-sidebar-card">
+        <h3>🏆 Top Contributors</h3>
+        <div style="display:flex;flex-direction:column;gap:6px" id="top-users"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NOTES -->
+<div class="page" id="page-notes">
+  <div class="notes-wrap">
+    <div class="notes-side">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
+        <span style="font-size:11px;font-weight:700;color:var(--txt2);text-transform:uppercase;letter-spacing:1px">Notes</span>
+        <button class="btn btn-s btn-sm" style="padding:4px 10px;font-size:11px" onclick="newNote()">+</button>
+      </div>
+      <div id="nlist"></div>
+    </div>
+    <div class="notes-main">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <input id="ntitle" style="font-family:var(--ff);font-size:17px;font-weight:800;border:none;background:transparent;color:var(--txt);outline:none;flex:1" value="Newton's Laws of Motion">
+        <span id="nsave" style="font-size:11px;color:var(--txt2)">Saved ✓</span>
+      </div>
+      <div class="ntoolbar">
+        <button class="ntbtn" onclick="document.execCommand('bold')"><b>B</b></button>
+        <button class="ntbtn" onclick="document.execCommand('italic')"><i>I</i></button>
+        <button class="ntbtn" onclick="document.execCommand('underline')"><u>U</u></button>
+        <button class="ntbtn ai" onclick="aiNote('Summarize these notes in 4 bullet points starting with •')">✨ Summarize</button>
+        <button class="ntbtn ai" onclick="aiNote('Expand these notes with extra detail and examples for JEE/NEET')">🔍 Expand</button>
+        <button class="ntbtn ai" onclick="aiNote('Create 5 flashcard Q&A pairs from these notes. Format: Q: ... | A: ...')">🃏 Flashcards</button>
+      </div>
+      <textarea class="neditor" id="neditor" oninput="noteInput()">Newton's Laws of Motion form the foundation of classical mechanics.
+
+1st Law (Inertia): A body at rest stays at rest unless acted upon by an external force.
+2nd Law: F = ma — acceleration is proportional to force, inversely proportional to mass.
+3rd Law: Every action has an equal and opposite reaction.
+
+Key Formulas:
+• F = ma
+• Impulse J = F·Δt = Δp
+• p = mv (linear momentum)</textarea>
+      <div class="aibox" id="aibox"><h4>✨ AI Output</h4><p id="aiboxcontent"></p></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="page" id="page-progress">
+  <div class="prog-grid">
+    <div class="prog-card">
+      <h3>📈 Subject Mastery</h3>
+      <div class="sbar"><div class="sbar-top"><span>Physics</span><span>72%</span></div><div class="track"><div class="fill" style="width:72%;background:var(--deep)"></div></div></div>
+      <div class="sbar"><div class="sbar-top"><span>Chemistry</span><span>58%</span></div><div class="track"><div class="fill" style="width:58%;background:var(--jade)"></div></div></div>
+      <div class="sbar"><div class="sbar-top"><span>Mathematics</span><span>85%</span></div><div class="track"><div class="fill" style="width:85%;background:var(--saffron)"></div></div></div>
+      <div class="sbar"><div class="sbar-top"><span>Biology</span><span>44%</span></div><div class="track"><div class="fill" style="width:44%;background:var(--jade)"></div></div></div>
+    </div>
+    <div class="prog-card">
+      <h3>🏆 Achievements</h3>
+      <div class="ach-grid">
+        <div class="ach on"><div class="ach-i">🔥</div>12-Day Streak</div>
+        <div class="ach on"><div class="ach-i">🏆</div>Top Score</div>
+        <div class="ach on"><div class="ach-i">📚</div>100 Problems</div>
+        <div class="ach"><div class="ach-i">⚡</div>Speed Solver</div>
+        <div class="ach"><div class="ach-i">🌟</div>All Subjects</div>
+        <div class="ach"><div class="ach-i">🎯</div>Perfect Quiz</div>
+      </div>
+    </div>
+  </div>
+  <div class="prog-card" style="margin-bottom:1rem">
+    <h3>📝 Recent Quiz Results</h3>
+    <div style="display:flex;flex-direction:column;gap:7px">
+      <div style="display:flex;align-items:center;gap:10px;padding:9px 11px;background:var(--bg2);border-radius:8px"><span style="flex:1;font-weight:600;font-size:13px">Physics</span><span class="pill pd">Hard</span><span style="font-size:13px;font-weight:700">8/10</span><span style="font-size:12px;color:var(--txt2)">80%</span></div>
+      <div style="display:flex;align-items:center;gap:10px;padding:9px 11px;background:var(--bg2);border-radius:8px"><span style="flex:1;font-weight:600;font-size:13px">Chemistry</span><span class="pill pj">Medium</span><span style="font-size:13px;font-weight:700">4/5</span><span style="font-size:12px;color:var(--txt2)">80%</span></div>
+      <div style="display:flex;align-items:center;gap:10px;padding:9px 11px;background:var(--bg2);border-radius:8px"><span style="flex:1;font-weight:600;font-size:13px">Mathematics</span><span class="pill pg">Easy</span><span style="font-size:13px;font-weight:700">10/10</span><span style="font-size:12px;color:var(--txt2)">100%</span></div>
+    </div>
+  </div>
+  <div class="prog-card">
+    <h3>✨ AI Study Recommendations</h3>
+    <div id="ai-recs" style="font-size:13px;color:var(--txt2);line-height:1.7">Click below to get personalized AI recommendations based on your performance.</div>
+    <button class="btn btn-d btn-sm" style="margin-top:.875rem" onclick="getAIRecs()">Get AI Recommendations</button>
+  </div>
+</div>
+
+<!-- PAYMENT -->
+<div class="page" id="page-payment">
+  <div class="pay-hero">
+    <span class="pill ps" style="margin-bottom:.75rem;display:inline-flex">🔥 Limited Time Offer</span>
+    <h1>Choose your Medhavi Plan</h1>
+    <p>Unlock the complete AI-powered learning experience. Cancel anytime.</p>
+  </div>
+  <div class="plans-grid">
+    <div class="plan">
+      <div class="plan-name">Free</div>
+      <div style="font-size:12px;color:var(--txt2);margin-bottom:.5rem">Get started for free</div>
+      <div class="plan-price"><span class="plan-amt">₹0</span><span class="plan-period">/month</span></div>
+      <ul class="plan-features">
+        <li>10 AI Tutor messages/day</li>
+        <li>5 quizzes/month</li>
+        <li>Basic formula sheet</li>
+        <li>Forum access</li>
+        <li class="na">Video lectures</li>
+        <li class="na">Unlimited AI Tutor</li>
+        <li class="na">Offline notes</li>
+        <li class="na">Performance analytics</li>
+      </ul>
+      <button class="btn btn-ghost" style="width:100%">Current Plan</button>
+    </div>
+    <div class="plan featured">
+      <div class="plan-badge">MOST POPULAR</div>
+      <div class="plan-name">Pro</div>
+      <div style="font-size:12px;color:var(--txt2);margin-bottom:.5rem">Best for serious aspirants</div>
+      <div class="plan-price"><span class="plan-amt">₹299</span><span class="plan-period">/month</span></div>
+      <div class="plan-orig">₹599/month · Save 50%</div>
+      <ul class="plan-features">
+        <li>Unlimited AI Tutor</li>
+        <li>Unlimited quizzes</li>
+        <li>Full formula library</li>
+        <li>800+ video lectures</li>
+        <li>Smart Notes with AI</li>
+        <li>Performance analytics</li>
+        <li>Priority forum support</li>
+        <li class="na">Live doubt sessions</li>
+      </ul>
+      <button class="btn btn-s" style="width:100%" onclick="showPayModal('Pro','₹299')">Get Pro →</button>
+    </div>
+    <div class="plan">
+      <div class="plan-name">Elite</div>
+      <div style="font-size:12px;color:var(--txt2);margin-bottom:.5rem">For JEE/NEET toppers</div>
+      <div class="plan-price"><span class="plan-amt">₹799</span><span class="plan-period">/month</span></div>
+      <div class="plan-orig">₹1,499/month · Save 47%</div>
+      <ul class="plan-features">
+        <li>Everything in Pro</li>
+        <li>Live doubt sessions</li>
+        <li>1-on-1 AI mentor mode</li>
+        <li>Mock test series (JEE/NEET)</li>
+        <li>Study plan generation</li>
+        <li>Parent dashboard</li>
+        <li>Certificate on completion</li>
+        <li>WhatsApp doubt support</li>
+      </ul>
+      <button class="btn btn-d" style="width:100%" onclick="showPayModal('Elite','₹799')">Get Elite →</button>
+    </div>
+  </div>
+  <div class="pay-footer">
+    <div class="pay-trust"><div class="pay-trust-icon">🔒</div><strong>Secure Payment</strong><span>256-bit SSL encryption</span></div>
+    <div class="pay-trust"><div class="pay-trust-icon">↩️</div><strong>7-Day Refund</strong><span>No questions asked</span></div>
+    <div class="pay-trust"><div class="pay-trust-icon">🇮🇳</div><strong>Made in India</strong><span>UPI, Cards, Wallets</span></div>
+    <div class="pay-trust"><div class="pay-trust-icon">🎓</div><strong>3.1M+ Students</strong><span>Trust Medhavi</span></div>
+  </div>
+  <div id="pay-modal-wrap"></div>
+</div>
+
+<script>
+const SUBS={Physics:['Mechanics','Thermodynamics','Waves & Sound','Optics','Electrostatics','Magnetism','Modern Physics'],Chemistry:['Mole Concept','Periodic Table','Chemical Bonding','Thermochemistry','Organic Reactions','Electrochemistry','Polymers'],Mathematics:['Limits & Derivatives','Integration','Matrices','Probability','Coordinate Geometry','Vectors 3D','Complex Numbers'],Biology:['Cell Biology','Genetics','Human Physiology','Plant Physiology','Ecology','Evolution','Biotechnology']};
+const CHIPS={Physics:["Explain Newton's laws","What is SHM?","Solve kinematics problem","Explain electric field","What is wave optics?"],Chemistry:["What is hybridization?","Explain Le Chatelier","Types of isomerism","Electronegativity trends","What is a buffer?"],Mathematics:["Differentiate x²sinx","Integrate 1/(1+x²)","Explain chain rule","What is determinant?","Solve quadratic inequality"],Biology:["Mitosis vs Meiosis","DNA replication steps","Photosynthesis process","Explain Mendelian genetics","What is homeostasis?"]};
+
+const VIDEOS=[
+  {id:1,title:"Newton's Laws — Complete Chapter",sub:"Physics",topic:"Mechanics",dur:"1:24:30",views:"2.3M",emoji:"⚡",bg:"#EDEAFB",instr:"Medhavi Experts"},
+  {id:2,title:"Organic Chemistry — Reaction Mechanisms",sub:"Chemistry",topic:"Organic",dur:"58:10",views:"1.8M",emoji:"🧪",bg:"#E1F5EE",instr:"Dr. Ananya Sharma"},
+  {id:3,title:"Integration Techniques — JEE Level",sub:"Mathematics",topic:"Calculus",dur:"1:10:45",views:"1.5M",emoji:"📐",bg:"#FFF1EA",instr:"Prof. Rajan Mehta"},
+  {id:4,title:"Human Physiology — Circulatory System",sub:"Biology",topic:"Physiology",dur:"45:20",views:"980K",emoji:"🌿",bg:"#EAF3DE",instr:"Dr. Priya Nair"},
+  {id:5,title:"Electrostatics — Coulomb's Law to Gauss",sub:"Physics",topic:"Electrostatics",dur:"1:35:00",views:"3.1M",emoji:"⚡",bg:"#EDEAFB",instr:"Medhavi Experts"},
+  {id:6,title:"Chemical Bonding — Full Chapter",sub:"Chemistry",topic:"Bonding",dur:"1:02:15",views:"2.0M",emoji:"🧪",bg:"#E1F5EE",instr:"Dr. Ananya Sharma"},
+  {id:7,title:"Matrices & Determinants — JEE Mains",sub:"Mathematics",topic:"Matrices",dur:"50:40",views:"870K",emoji:"📐",bg:"#FFF1EA",instr:"Prof. Rajan Mehta"},
+  {id:8,title:"Genetics — Mendelian to Molecular",sub:"Biology",topic:"Genetics",dur:"1:18:00",views:"1.2M",emoji:"🌿",bg:"#EAF3DE",instr:"Dr. Priya Nair"},
+];
+const FORMULAS=[
+  {id:1,name:"Newton's Second Law",sub:"Physics",cat:"Mechanics",formula:"F = ma",desc:"Net force equals mass times acceleration.",vars:[{s:"F",d:"Net force (Newtons)"},{s:"m",d:"Mass (kg)"},{s:"a",d:"Acceleration (m/s²)"}]},
+  {id:2,name:"Kinetic Energy",sub:"Physics",cat:"Mechanics",formula:"KE = ½mv²",desc:"Energy possessed by a body due to its motion.",vars:[{s:"m",d:"Mass (kg)"},{s:"v",d:"Velocity (m/s)"}]},
+  {id:3,name:"Coulomb's Law",sub:"Physics",cat:"Electrostatics",formula:"F = kq₁q₂/r²",desc:"Electrostatic force between two point charges.",vars:[{s:"k",d:"Coulomb's constant (9×10⁹ Nm²/C²)"},{s:"q₁,q₂",d:"Charges (Coulombs)"},{s:"r",d:"Distance (m)"}]},
+  {id:4,name:"Ideal Gas Law",sub:"Chemistry",cat:"Thermodynamics",formula:"PV = nRT",desc:"Relates pressure, volume, and temperature of ideal gas.",vars:[{s:"P",d:"Pressure (Pa)"},{s:"V",d:"Volume (m³)"},{s:"n",d:"Moles"},{s:"R",d:"Gas constant (8.314 J/mol·K)"},{s:"T",d:"Temperature (K)"}]},
+  {id:5,name:"Henderson–Hasselbalch",sub:"Chemistry",cat:"Acid-Base",formula:"pH = pKa + log([A⁻]/[HA])",desc:"Calculates pH of buffer solutions.",vars:[{s:"pKa",d:"Acid dissociation constant"},{s:"[A⁻]",d:"Conjugate base concentration"},{s:"[HA]",d:"Weak acid concentration"}]},
+  {id:6,name:"Chain Rule",sub:"Mathematics",cat:"Calculus",formula:"d/dx[f(g(x))] = f'(g(x))·g'(x)",desc:"Derivative of composite functions.",vars:[{s:"f,g",d:"Differentiable functions"},{s:"f'",d:"Derivative of outer function"},{s:"g'",d:"Derivative of inner function"}]},
+  {id:7,name:"Binomial Theorem",sub:"Mathematics",cat:"Algebra",formula:"(a+b)ⁿ = Σ C(n,k)aⁿ⁻ᵏbᵏ",desc:"Expansion of binomial expressions raised to a power.",vars:[{s:"n",d:"Positive integer exponent"},{s:"C(n,k)",d:"Binomial coefficient"},{s:"a,b",d:"Real numbers"}]},
+  {id:8,name:"Photosynthesis Equation",sub:"Biology",cat:"Plant Physiology",formula:"6CO₂+6H₂O→C₆H₁₂O₆+6O₂",desc:"Overall equation of photosynthesis in plants.",vars:[{s:"CO₂",d:"Carbon dioxide (absorbed)"},{s:"H₂O",d:"Water (absorbed)"},{s:"C₆H₁₂O₆",d:"Glucose (produced)"},{s:"O₂",d:"Oxygen (released)"}]},
+  {id:9,name:"Wave Speed",sub:"Physics",cat:"Waves",formula:"v = fλ",desc:"Relationship between wave speed, frequency and wavelength.",vars:[{s:"v",d:"Wave speed (m/s)"},{s:"f",d:"Frequency (Hz)"},{s:"λ",d:"Wavelength (m)"}]},
+  {id:10,name:"Faraday's Law",sub:"Chemistry",cat:"Electrochemistry",formula:"m = (M·I·t)/(n·F)",desc:"Mass deposited in electrolysis.",vars:[{s:"m",d:"Mass deposited (g)"},{s:"M",d:"Molar mass (g/mol)"},{s:"I",d:"Current (A)"},{s:"t",d:"Time (s)"},{s:"n",d:"Electrons transferred"},{s:"F",d:"Faraday constant (96485 C/mol)"}]},
+  {id:11,name:"Integration by Parts",sub:"Mathematics",cat:"Calculus",formula:"∫u·dv = u·v − ∫v·du",desc:"Technique for integrating products of functions.",vars:[{s:"u",d:"First function"},{s:"dv",d:"Differential of second function"}]},
+  {id:12,name:"Nernst Equation",sub:"Chemistry",cat:"Electrochemistry",formula:"E = E° − (RT/nF)lnQ",desc:"Electrode potential at non-standard conditions.",vars:[{s:"E°",d:"Standard electrode potential"},{s:"R",d:"Gas constant"},{s:"T",d:"Temperature (K)"},{s:"n",d:"Electrons transferred"},{s:"Q",d:"Reaction quotient"}]},
+];
+const FORUM_POSTS=[
+  {id:1,name:"Arjun S.",initials:"AS",color:"#1A1070",colorlt:"#EDEAFB",sub:"Physics",title:"Why does a spinning top not fall immediately?",body:"I understand gyroscopic effect conceptually but can't derive it mathematically. Can someone explain precession?",likes:34,replies:12,time:"2h ago"},
+  {id:2,name:"Priya M.",initials:"PM",color:"#0B6E4F",colorlt:"#E1F5EE",sub:"Chemistry",title:"Difference between SN1 and SN2 reactions?",body:"I always confuse the conditions. What are the key factors — solvent, substrate, nucleophile?",likes:28,replies:9,time:"4h ago"},
+  {id:3,name:"Rohan K.",initials:"RK",color:"#E8620A",colorlt:"#FFF1EA",sub:"Mathematics",title:"How to remember integration formulas for JEE?",body:"There are so many — is there a pattern or trick to derive them rather than memorise?",likes:52,replies:21,time:"6h ago"},
+  {id:4,name:"Divya T.",initials:"DT",color:"#9D174D",colorlt:"#FCE7F3",sub:"Biology",title:"Confused about crossing over in Meiosis I",body:"Does crossing over happen during prophase I or metaphase I? Textbooks seem to say different things.",likes:19,replies:7,time:"1d ago"},
+];
+const TRENDING=[{t:"Electrostatics derivations"},{t:"Organic named reactions list"},{t:"JEE Advanced 2025 paper"},{t:"Integration tricks"},{t:"NEET Biology revision"}];
+const TOP_USERS=[{n:"Rahul V.",pts:2340,col:"#1A1070"},{n:"Sneha P.",pts:1980,col:"#0B6E4F"},{n:"Aditya M.",pts:1650,col:"#E8620A"}];
+
+let curSub='Physics',curTop='All Topics',chatHist=[],quizQs=[],curQ=0,score=0,answered=false;
+let notes=[{title:"Newton's Laws of Motion",content:`Newton's Laws of Motion form the foundation of classical mechanics.\n\n1st Law (Inertia): A body at rest stays at rest unless acted upon by an external force.\n2nd Law: F = ma — acceleration is proportional to force, inversely proportional to mass.\n3rd Law: Every action has an equal and opposite reaction.\n\nKey Formulas:\n• F = ma\n• Impulse J = F·Δt = Δp\n• p = mv (linear momentum)`}];
+let curNote=0,saveT=null,curFCat='All',userPosts=[];
+
+function showPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  const pages=['home','tutor','videos','quiz','formula','forum','notes','progress','payment'];
+  const tabs=document.querySelectorAll('.ntab');
+  const idx=pages.indexOf(p);
+  if(tabs[idx])tabs[idx].classList.add('active');
+  if(p==='tutor')initTutor();
+  if(p==='videos')renderVideos('All');
+  if(p==='formula')initFormulas();
+  if(p==='forum')renderForum();
+  if(p==='notes')renderNotes();
+}
+function setSubGo(s){curSub=s;showPage('tutor')}
+
+/* TUTOR */
+function initTutor(){
+  document.getElementById('sub-list').innerHTML=Object.keys(SUBS).map(s=>`<div class="sitem${s===curSub?' active':''}" onclick="selSub('${s}')">${{Physics:'⚡',Chemistry:'🧪',Mathematics:'📐',Biology:'🌿'}[s]} ${s}</div>`).join('');
+  renderTopics();renderChips();
+  if(chatHist.length===0)addAI(`Namaste! 🙏 I'm your **Medhavi AI Tutor**. I'm ready to help with **${curSub}**. Ask any doubt, concept, or numerical — I'll guide you step by step!`);
+}
+function selSub(s){curSub=s;curTop='All Topics';document.getElementById('ctx-label').textContent=`${s} · All Topics`;chatHist=[];document.getElementById('msgs').innerHTML='';initTutor();addAI(`Switched to **${s}**! What would you like to learn? 📚`);}
+function renderTopics(){document.getElementById('top-list').innerHTML=['All Topics',...SUBS[curSub]].map(t=>`<div class="sitem${t===curTop?' active':''}" onclick="selTop('${t}')">${t}</div>`).join('');}
+function selTop(t){curTop=t;document.getElementById('ctx-label').textContent=`${curSub} · ${t}`;renderTopics();addAI(`Focusing on **${t}**. What's your doubt? 🎯`);}
+function renderChips(){document.getElementById('chips-row').innerHTML=(CHIPS[curSub]||[]).map(c=>`<div class="chip" onclick="useChip('${c.replace(/'/g,"\\'")}')">  ${c}</div>`).join('');}
+function useChip(c){document.getElementById('cinput').value=c;sendMsg();}
+function addAI(txt){
+  const el=document.getElementById('msgs');
+  const d=document.createElement('div');d.className='m a';
+  d.innerHTML=`<div class="mb">${txt.replace(/\*\*(.*?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}</div><span class="mt">Medhavi AI</span>`;
+  el.appendChild(d);el.scrollTop=el.scrollHeight;
+}
+function addUser(txt){
+  const el=document.getElementById('msgs');
+  const d=document.createElement('div');d.className='m u';
+  d.innerHTML=`<div class="mb">${txt}</div><span class="mt">You</span>`;
+  el.appendChild(d);el.scrollTop=el.scrollHeight;
+}
+function showTyping(){
+  const el=document.getElementById('msgs');
+  const d=document.createElement('div');d.className='m a';d.id='tdots';
+  d.innerHTML=`<div class="typing-dots"><span></span><span></span><span></span></div>`;
+  el.appendChild(d);el.scrollTop=el.scrollHeight;
+}
+function rmTyping(){const t=document.getElementById('tdots');if(t)t.remove();}
+function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}}
+async function sendMsg(){
+  const inp=document.getElementById('cinput');const txt=inp.value.trim();if(!txt)return;
+  inp.value='';const btn=document.getElementById('sbtn');btn.disabled=true;
+  addUser(txt);chatHist.push({role:'user',content:txt});showTyping();
+  try{
+    const sys=`You are Medhavi AI, an expert tutor for Indian JEE/NEET students. Subject: ${curSub}, Topic: ${curTop}. Give clear step-by-step explanations. Use **bold** for key terms. Keep it educational and encouraging. For numericals, show all steps.`;
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:sys,messages:chatHist})});
+    const d=await r.json();
+    const rep=d.content?.[0]?.text||'Sorry, could not process. Please try again.';
+    chatHist.push({role:'assistant',content:rep});rmTyping();addAI(rep);
+  }catch(e){rmTyping();addAI('Connection error. Please retry! 🔄');}
+  btn.disabled=false;
+}
+
+/* VIDEOS */
+let vFilter='All';
+function renderVideos(f){
+  vFilter=f;
+  const vids=f==='All'?VIDEOS:VIDEOS.filter(v=>v.sub===f);
+  document.getElementById('vgrid').innerHTML=vids.map(v=>`
+    <div class="vcard" onclick="openVideo(${v.id})">
+      <div class="vthumb" style="background:${v.bg}">
+        ${v.emoji}
+        <div class="vplay">▶</div>
+        <div class="vdur">${v.dur}</div>
+      </div>
+      <div class="vinfo">
+        <h3>${v.title}</h3>
+        <div style="margin-bottom:4px"><span class="pill ${v.sub==='Physics'?'pd':v.sub==='Chemistry'?'pj':v.sub==='Mathematics'?'ps':'pj'}">${v.sub}</span></div>
+        <div class="vinfo-meta"><span class="vinstr">👤 ${v.instr}</span><span class="vviews">👁 ${v.views}</span></div>
+      </div>
+    </div>`).join('');
+}
+function filterV(el,f){document.querySelectorAll('.vfilter').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderVideos(f);}
+function openVideo(id){
+  const v=VIDEOS.find(x=>x.id===id);if(!v)return;
+  document.getElementById('vmodal-wrap').innerHTML=`
+    <div class="vmodal-overlay" onclick="closeVModal(event)">
+      <div class="vmodal">
+        <div class="vmodal-player" style="background:${v.bg}">
+          <span style="font-size:70px">${v.emoji}</span>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+            <div style="width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer">▶</div>
+          </div>
+          <button class="vmodal-close" onclick="document.getElementById('vmodal-wrap').innerHTML=''">✕</button>
+          <div class="vdur" style="bottom:12px;right:14px;font-size:12px">${v.dur}</div>
+        </div>
+        <div class="vmodal-info">
+          <h2>${v.title}</h2>
+          <div class="vmodal-meta">
+            <span class="pill ps">${v.sub}</span>
+            <span style="font-size:12px;color:var(--txt2)">👤 ${v.instr}</span>
+            <span style="font-size:12px;color:var(--txt2)">👁 ${v.views} views</span>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-s btn-sm">▶ Play Lecture</button>
+            <button class="btn btn-ghost btn-sm" onclick="askAboutVideo('${v.title}')">🤖 Ask AI about this</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+function closeVModal(e){if(e.target.classList.contains('vmodal-overlay'))document.getElementById('vmodal-wrap').innerHTML='';}
+function askAboutVideo(title){document.getElementById('vmodal-wrap').innerHTML='';showPage('tutor');setTimeout(()=>{document.getElementById('cinput').value=`Explain the key concepts from: ${title}`;sendMsg();},300);}
+
+/* QUIZ */
+async function genQuiz(){
+  const sub=document.getElementById('qsub').value,diff=document.getElementById('qdiff').value,cnt=parseInt(document.getElementById('qcount').value);
+  const btn=document.getElementById('genbtn');btn.textContent='Generating…';btn.disabled=true;
+  try{
+    const p=`Generate exactly ${cnt} MCQs about ${sub} at ${diff} level for JEE/NEET. Return ONLY a valid JSON array, no markdown. Format: [{"question":"...","options":["A)...","B)...","C)...","D)..."],"correct":0,"explanation":"..."}]. Correct is 0-indexed.`;
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1200,messages:[{role:'user',content:p}]})});
+    const d=await r.json();let raw=(d.content?.[0]?.text||'[]').replace(/```json|```/g,'').trim();
+    quizQs=JSON.parse(raw);curQ=0;score=0;answered=false;
+    document.getElementById('qdiffbadge').textContent=diff;
+    document.getElementById('qarea').style.display='block';
+    document.getElementById('qscore').textContent='';
+    renderQ();
+  }catch(e){alert('AI generation failed. Try again.');}
+  btn.textContent='✨ Generate with AI';btn.disabled=false;
+}
+function renderQ(){
+  if(curQ>=quizQs.length){showResult();return;}
+  answered=false;const q=quizQs[curQ];
+  document.getElementById('qnum').textContent=`Q ${curQ+1}/${quizQs.length}`;
+  document.getElementById('qpfill').style.width=`${((curQ+1)/quizQs.length)*100}%`;
+  document.getElementById('qtxt').textContent=q.question;
+  document.getElementById('qopts').innerHTML=q.options.map((o,i)=>`<div class="qopt" id="opt${i}" onclick="selOpt(${i})"><span class="oltr">${String.fromCharCode(65+i)}</span>${o.replace(/^[A-D]\)\s*/,'')}</div>`).join('');
+  document.getElementById('qexp').style.display='none';
+  document.getElementById('nxtbtn').style.display='none';
+}
+function selOpt(i){
+  if(answered)return;answered=true;const q=quizQs[curQ];
+  document.querySelectorAll('.qopt').forEach((el,idx)=>{if(idx===q.correct)el.classList.add('cor');else if(idx===i&&i!==q.correct)el.classList.add('wrg');});
+  if(i===q.correct)score++;
+  const exp=document.getElementById('qexp');exp.textContent=q.explanation;exp.style.display='block';
+  document.getElementById('nxtbtn').style.display='block';
+  document.getElementById('qscore').textContent=`Score: ${score}/${curQ+1}`;
+}
+function nextQ(){curQ++;renderQ();}
+function showResult(){
+  const pct=Math.round((score/quizQs.length)*100);
+  document.getElementById('qtxt').innerHTML=`<b>Quiz Complete! 🎉</b> Score: ${score}/${quizQs.length} (${pct}%)`;
+  document.getElementById('qopts').innerHTML=`<div style="text-align:center;padding:1.5rem"><div style="font-size:48px;margin-bottom:.5rem">${pct>=80?'🏆':pct>=60?'👍':'📚'}</div><p style="font-size:13px;color:var(--txt2);margin-bottom:1rem">${pct>=80?'Excellent! You have a great grip on this topic.':pct>=60?'Good effort! Review explanations and try again.':'Keep practicing — revisit your notes first!'}</p><button class="btn btn-s btn-sm" onclick="genQuiz()">Try New Questions</button></div>`;
+  document.getElementById('nxtbtn').style.display='none';document.getElementById('qexp').style.display='none';
+}
+
+/* FORMULAS */
+function initFormulas(){
+  const cats=['All',...new Set(FORMULAS.map(f=>f.sub))];
+  document.getElementById('ftabs').innerHTML=cats.map(c=>`<button class="ftab${c===curFCat?' active':''}" onclick="setFCat('${c}',this)">${c}</button>`).join('');
+  renderFormulas();
+}
+function setFCat(c,el){curFCat=c;document.querySelectorAll('.ftab').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderFormulas();}
+function renderFormulas(){
+  const q=(document.getElementById('fsearch')||{value:''}).value.toLowerCase();
+  let data=FORMULAS.filter(f=>(curFCat==='All'||f.sub===curFCat)&&(!q||(f.name+f.formula+f.desc).toLowerCase().includes(q)));
+  document.getElementById('fgrid').innerHTML=data.map(f=>`
+    <div class="fcard" onclick="openFormula(${f.id})">
+      <h3>${f.name}<span class="pill pd" style="font-size:10px">${f.sub}</span></h3>
+      <div class="fformula">${f.formula}</div>
+      <p>${f.desc}</p>
+    </div>`).join('');
+}
+function openFormula(id){
+  const f=FORMULAS.find(x=>x.id===id);if(!f)return;
+  document.getElementById('fmodal-wrap').innerHTML=`
+    <div class="fmodal-overlay" onclick="closeFModal(event)">
+      <div class="fmodal">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="pill pd">${f.sub} · ${f.cat}</span>
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('fmodal-wrap').innerHTML=''">✕</button>
+        </div>
+        <h2>${f.name}</h2>
+        <div class="fmodal-formula">${f.formula}</div>
+        <p>${f.desc}</p>
+        <div style="margin-bottom:.75rem"><b style="font-size:12px">Variables</b></div>
+        <div class="fmodal-vars">${f.vars.map(v=>`<div class="fvar"><span class="fvar-sym">${v.s}</span><span style="color:var(--txt2)">${v.d}</span></div>`).join('')}</div>
+        <div style="margin-top:1rem;display:flex;gap:8px">
+          <button class="btn btn-d btn-sm" onclick="askAIFormula('${f.name}')">🤖 Ask AI to explain</button>
+        </div>
+      </div>
+    </div>`;
+}
+function closeFModal(e){if(e.target.classList.contains('fmodal-overlay'))document.getElementById('fmodal-wrap').innerHTML='';}
+function askAIFormula(name){document.getElementById('fmodal-wrap').innerHTML='';showPage('tutor');setTimeout(()=>{document.getElementById('cinput').value=`Explain ${name} with derivation and JEE application`;sendMsg();},300);}
+
+/* FORUM */
+let posts=[...FORUM_POSTS];
+function renderForum(){
+  document.getElementById('posts-list').innerHTML=posts.map(p=>`
+    <div class="post-card">
+      <div class="post-top">
+        <div class="post-ava" style="background:${p.colorlt};color:${p.color}">${p.initials}</div>
+        <span class="post-name">${p.name}</span>
+        <span class="pill ${p.sub==='Physics'?'pd':p.sub==='Chemistry'?'pj':'ps'}" style="font-size:10px">${p.sub}</span>
+        <span class="post-time">${p.time}</span>
+      </div>
+      <div class="post-title">${p.title}</div>
+      <div class="post-body">${p.body}</div>
+      <div class="post-foot">
+        <div class="post-act" onclick="this.innerHTML='👍 '+(parseInt(this.textContent.replace(/\D/g,''))+1)">👍 ${p.likes}</div>
+        <div class="post-act">💬 ${p.replies} replies</div>
+        <div class="post-act" onclick="replyWithAI('${p.title.replace(/'/g,"\\'")}')">🤖 AI Answer</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('trending-list').innerHTML=TRENDING.map((t,i)=>`<div class="trend-item" onclick="searchTrend('${t.t}')"><span class="trend-num">0${i+1}</span>${t.t}</div>`).join('');
+  document.getElementById('top-users').innerHTML=TOP_USERS.map(u=>`<div style="display:flex;align-items:center;gap:8px;font-size:12.5px"><div style="width:26px;height:26px;border-radius:50%;background:${u.col};color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700">${u.n[0]}</div><span style="flex:1">${u.n}</span><span style="font-weight:700;color:var(--gold)">${u.pts.toLocaleString()} pts</span></div>`).join('');
+}
+function toggleCompose(){const b=document.getElementById('compose-box');b.style.display=b.style.display==='none'?'block':'none';}
+function postQuestion(){
+  const title=document.getElementById('post-title-inp').value.trim();
+  const body=document.getElementById('post-body-inp').value.trim();
+  const sub=document.getElementById('post-subj').value;
+  if(!title||!body){document.getElementById('post-status').textContent='Fill in title and description.';return;}
+  posts.unshift({id:Date.now(),name:"You",initials:"AB",color:"#E8620A",colorlt:"#FFF1EA",sub,title,body,likes:0,replies:0,time:"Just now"});
+  document.getElementById('post-title-inp').value='';document.getElementById('post-body-inp').value='';
+  document.getElementById('post-status').textContent='Posted! ✓';
+  renderForum();document.getElementById('compose-box').style.display='none';
+}
+async function aiAnswerQuestion(){
+  const title=document.getElementById('post-title-inp').value.trim();
+  const body=document.getElementById('post-body-inp').value.trim();
+  const q=title+(body?' — '+body:'');
+  if(!q){document.getElementById('post-status').textContent='Enter a question first.';return;}
+  document.getElementById('post-status').textContent='AI thinking…';
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:500,messages:[{role:'user',content:`Answer this student question for JEE/NEET preparation: ${q}`}]})});
+    const d=await r.json();const ans=d.content?.[0]?.text||'';
+    document.getElementById('post-body-inp').value=ans;document.getElementById('post-status').textContent='AI draft ready ✓';
+  }catch(e){document.getElementById('post-status').textContent='AI error. Try again.';}
+}
+async function replyWithAI(title){showPage('tutor');setTimeout(()=>{document.getElementById('cinput').value=title;sendMsg();},300);}
+function searchTrend(t){showPage('tutor');setTimeout(()=>{document.getElementById('cinput').value=t;sendMsg();},300);}
+
+/* NOTES */
+function renderNotes(){
+  document.getElementById('nlist').innerHTML=notes.map((n,i)=>`<div class="nitem${i===curNote?' active':''}" onclick="loadNote(${i})"><h4>${n.title||'Untitled'}</h4><p>${n.content.substring(0,35)}…</p></div>`).join('');
+}
+function loadNote(i){curNote=i;document.getElementById('ntitle').value=notes[i].title;document.getElementById('neditor').value=notes[i].content;document.getElementById('aibox').style.display='none';renderNotes();}
+function newNote(){notes.push({title:'New Note',content:''});loadNote(notes.length-1);}
+function noteInput(){notes[curNote].content=document.getElementById('neditor').value;document.getElementById('nsave').textContent='Saving…';clearTimeout(saveT);saveT=setTimeout(()=>document.getElementById('nsave').textContent='Saved ✓',700);}
+async function aiNote(instruction){
+  const box=document.getElementById('aibox'),cnt=document.getElementById('aiboxcontent');
+  box.style.display='block';cnt.textContent='AI is working…';
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:700,messages:[{role:'user',content:`${instruction}\n\nNotes:\n${document.getElementById('neditor').value}`}]})});
+    const d=await r.json();cnt.innerHTML=(d.content?.[0]?.text||'').replace(/\n/g,'<br>');
+  }catch(e){cnt.textContent='Connection error. Try again.';}
+}
+
+/* PROGRESS */
+async function getAIRecs(){
+  const box=document.getElementById('ai-recs');box.textContent='Loading personalized recommendations…';
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:500,messages:[{role:'user',content:'A JEE/NEET student: Physics 72%, Chemistry 58%, Mathematics 85%, Biology 44%. Give 4 specific, actionable study recommendations. Numbered list, encouraging tone, concise.'}]})});
+    const d=await r.json();box.innerHTML=(d.content?.[0]?.text||'').replace(/\n/g,'<br>');
+  }catch(e){box.textContent='Could not load. Check connection.';}
+}
+
+/* PAYMENT MODAL */
+function showPayModal(plan,price){
+  document.getElementById('pay-modal-wrap').innerHTML=`
+    <div class="vmodal-overlay" onclick="closePModal(event)">
+      <div style="background:var(--bg);border-radius:var(--r);width:100%;max-width:420px;padding:1.75rem">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem">
+          <h2 style="font-weight:800;font-size:17px">Complete Payment</h2>
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('pay-modal-wrap').innerHTML=''">✕</button>
+        </div>
+        <div style="background:var(--saffron-lt);border-radius:9px;padding:.875rem;margin-bottom:1.25rem;display:flex;justify-content:space-between;align-items:center">
+          <div><div style="font-weight:700;font-size:14px">Medhavi ${plan}</div><div style="font-size:12px;color:var(--txt2)">Billed monthly</div></div>
+          <div style="font-size:22px;font-weight:900;color:var(--saffron)">${price}<span style="font-size:12px;color:var(--txt2)">/mo</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:1.25rem">
+          <div style="font-size:12px;font-weight:600;color:var(--txt2);margin-bottom:2px">Choose Payment Method</div>
+          ${['UPI / GPay','Credit / Debit Card','Net Banking','Wallets (Paytm, PhonePe)'].map((m,i)=>`<label style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:0.5px solid var(--bdr);border-radius:9px;cursor:pointer;font-size:13px"><input type="radio" name="pm" ${i===0?'checked':''} style="accent-color:var(--saffron)"> ${m}</label>`).join('')}
+        </div>
+        <button class="btn btn-s" style="width:100%;font-size:14px" onclick="confirmPay('${plan}')">Pay ${price} Securely →</button>
+        <p style="text-align:center;font-size:11px;color:var(--txt2);margin-top:.75rem">🔒 Secured by Razorpay · 7-day refund guarantee</p>
+      </div>
+    </div>`;
+}
+function closePModal(e){if(e.target.classList.contains('vmodal-overlay'))document.getElementById('pay-modal-wrap').innerHTML='';}
+function confirmPay(plan){
+  document.getElementById('pay-modal-wrap').innerHTML=`
+    <div class="vmodal-overlay">
+      <div style="background:var(--bg);border-radius:var(--r);width:100%;max-width:380px;padding:2rem;text-align:center">
+        <div style="font-size:52px;margin-bottom:.75rem">🎉</div>
+        <h2 style="font-weight:800;font-size:18px;margin-bottom:.5rem">Welcome to Medhavi ${plan}!</h2>
+        <p style="font-size:13px;color:var(--txt2);margin-bottom:1.25rem">Your account has been upgraded. All features are now unlocked.</p>
+        <button class="btn btn-s" onclick="document.getElementById('pay-modal-wrap').innerHTML='';showPage('home')">Start Learning →</button>
+      </div>
+    </div>`;
+}
+
+/* INIT */
+initTutor();
+setTimeout(()=>{renderVideos('All');initFormulas();renderForum();renderNotes();},100);
+</script>
